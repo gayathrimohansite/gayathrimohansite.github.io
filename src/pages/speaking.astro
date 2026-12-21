@@ -113,109 +113,55 @@ const podcasts = [
     </div>
   </section>
 
-  <!-- Keynotes & Talks -->
-  <section class="section">
+  <!-- Talks -->
+  <section class="section talks-section">
     <div class="container">
-      <h2>Keynotes & Talks</h2>
-      <div class="videos-grid">
-        {talks.map((talk) => (
-          <div class="video-card">
-            {talk.videoId ? (
-              <div class="video-wrapper video-wrapper-small">
-                <iframe
-                  src={`https://www.youtube.com/embed/${talk.videoId}`}
-                  title={talk.title}
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen
-                ></iframe>
+      <div class="talks-stack">
+        {talks.map((talk) => {
+          const hasVideo = Boolean(talk.videoId);
+          const isLinkable = !hasVideo && Boolean(talk.detailsUrl);
+          const Tag = isLinkable ? "a" : "div";
+          const linkProps = isLinkable ? { href: talk.detailsUrl, target: "_blank", rel: "noreferrer" } : {};
+          return (
+            <Tag {...linkProps} class={isLinkable ? "banner-link" : "talk-row"}>
+              <div class="banner-content">
+                <div class="banner-image">
+                  {hasVideo ? (
+                    <iframe
+                      src={`https://www.youtube.com/embed/${talk.videoId}`}
+                      title={talk.title}
+                      frameborder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen
+                    ></iframe>
+                  ) : (
+                    <img src={withBase(talk.image)} alt={talk.event} loading="lazy" />
+                  )}
+                </div>
+                <div class="banner-details">
+                  {talk.type && <span class="banner-badge">{talk.type}</span>}
+                  <span class="talk-kicker">{talk.event}</span>
+                  <h3>{talk.title}</h3>
+                  <p class="banner-meta">
+                    <span class="banner-date">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                      {talk.date}
+                    </span>
+                  </p>
+                  {talk.detailsUrl && (
+                    hasVideo ? (
+                      <a href={talk.detailsUrl} target="_blank" rel="noreferrer" class="banner-cta">
+                        Details →
+                      </a>
+                    ) : (
+                      <span class="banner-cta">Details →</span>
+                    )
+                  )}
+                </div>
               </div>
-            ) : (
-              <div class="video-wrapper video-wrapper-small image-wrapper">
-                <img src={withBase(talk.image)} alt={talk.event} loading="lazy" />
-                {talk.type && <span class="talk-type-badge">{talk.type}</span>}
-              </div>
-            )}
-            <div class="video-card-info">
-              <span class="video-event">{talk.event}</span>
-              <h3>{talk.title}</h3>
-              <span class="video-date">{talk.date}</span>
-              {talk.detailsUrl && (
-                <a href={talk.detailsUrl} target="_blank" rel="noreferrer" class="details-link">
-                  Details →
-                </a>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Topics Section -->
-  <section class="section topics-section">
-    <div class="container">
-      <div class="topics-grid">
-        <div>
-          <h2>Signature Topics</h2>
-          <p class="muted">Sessions can be tailored as keynotes, workshops, or executive briefings.</p>
-        </div>
-        <div class="topics-list">
-          <div class="topic-card">
-            <div class="topic-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
-            </div>
-            <div>
-              <h4>AI-Enabled Quality Engineering</h4>
-              <p>GenAI adoption in testing, AI-driven automation, and the future of software quality.</p>
-            </div>
-          </div>
-          <div class="topic-card">
-            <div class="topic-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            </div>
-            <div>
-              <h4>Evolutionary Testing Strategy</h4>
-              <p>Building testing strategies that scale with organizational maturity and delivery needs.</p>
-            </div>
-          </div>
-          <div class="topic-card">
-            <div class="topic-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-            </div>
-            <div>
-              <h4>Cross-Functional Requirements Testing</h4>
-              <p>Continuous testing approaches for performance, security, accessibility, and more.</p>
-            </div>
-          </div>
-          <div class="topic-card">
-            <div class="topic-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <div>
-              <h4>Executive Quality Transformation</h4>
-              <p>Leadership readiness, governance frameworks, and organizational change management.</p>
-            </div>
-          </div>
-          <div class="topic-card">
-            <div class="topic-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <div>
-              <h4>Threat Modelling for Software Teams</h4>
-              <p>Practical approaches to identifying and mitigating security risks in software development.</p>
-            </div>
-          </div>
-          <div class="topic-card">
-            <div class="topic-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-            </div>
-            <div>
-              <h4>Enterprise Testing Architecture</h4>
-              <p>Designing scalable testing frameworks and infrastructure for large-scale enterprise systems.</p>
-            </div>
-          </div>
-        </div>
+            </Tag>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -282,14 +228,29 @@ const podcasts = [
     border-radius: 14px;
     overflow: hidden;
     box-shadow: 0 8px 24px hsl(var(--primary) / 0.2);
+    background: hsl(var(--secondary));
   }
 
-  .banner-image img {
+  .banner-image img,
+  .banner-image iframe {
     display: block;
     width: 100%;
     height: 100%;
     aspect-ratio: 16 / 9;
+    border: none;
+  }
+
+  .banner-image img {
+    object-fit: contain;
+    padding: 1.25rem;
+    background: hsl(var(--background));
+  }
+
+  /* The hero image is a full photographic banner, not a logo — fill the box */
+  .upcoming-banner .banner-image img {
     object-fit: cover;
+    padding: 0;
+    background: none;
   }
 
   .banner-details {
@@ -365,178 +326,28 @@ const podcasts = [
     text-decoration: underline;
   }
 
-  /* Video Wrapper */
-  .video-wrapper {
-    position: relative;
-    padding-bottom: 56.25%; /* 16:9 */
-    height: 0;
-    overflow: hidden;
-    border-radius: 12px;
-    background: hsl(var(--secondary));
-  }
-
-  .video-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-
-  .details-link {
-    display: inline-block;
-    margin-top: 1rem;
-    color: hsl(var(--primary));
-    font-weight: 500;
-  }
-
-  .details-link:hover {
-    text-decoration: underline;
-  }
-
-  /* Videos Grid */
-  .videos-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-    margin-top: 1.5rem;
-  }
-
-  .video-card {
+  /* Talks list — same card styling as the upcoming-talk banner */
+  .talks-stack {
     display: flex;
     flex-direction: column;
-    border: 1px solid hsl(var(--border));
-    border-radius: 12px;
-    background: hsl(var(--card));
-    overflow: hidden;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    gap: 1.5rem;
   }
 
-  .video-card:hover {
-    border-color: hsl(var(--primary) / 0.4);
-    box-shadow: 0 6px 20px hsl(var(--primary) / 0.08);
-  }
-
-  .video-card .video-wrapper {
-    border-radius: 0;
-  }
-
-  .video-card-info {
-    padding: 1.1rem 1.25rem 1.4rem;
-  }
-
-  .video-event {
+  .talk-kicker {
+    display: block;
     font-size: 0.85rem;
     color: hsl(var(--primary));
-    font-weight: 500;
-  }
-
-  .video-card-info h3 {
-    font-size: 1.1rem;
-    margin: 0.35rem 0 0.5rem;
-    line-height: 1.4;
-  }
-
-  .video-date {
-    font-size: 0.9rem;
-    color: hsl(var(--muted-foreground));
-  }
-
-  .video-card .details-link {
-    margin-top: 0.5rem;
-    font-size: 0.9rem;
-  }
-
-  /* Image wrapper (talks without video) */
-  .image-wrapper {
-    background: hsl(var(--background));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .image-wrapper img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 1.5rem;
-  }
-
-  .talk-type-badge {
-    position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
-    display: inline-flex;
-    background: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
-    padding: 0.3rem 0.65rem;
-    border-radius: 4px;
-    font-size: 0.7rem;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.03em;
+    margin-bottom: 0.5rem;
   }
 
-  /* Topics Section */
-  .topics-section {
-    background: hsl(var(--secondary) / 0.5);
-  }
-
-  .topics-grid {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 3rem;
-    align-items: start;
-  }
-
-  @media (max-width: 800px) {
-    .topics-grid {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-  }
-
-  .topics-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.25rem;
-  }
-
-  .topic-card {
-    display: flex;
-    gap: 1rem;
-    padding: 1.25rem;
-    background: hsl(var(--background));
-    border-radius: 16px;
-    border: 1px solid hsl(var(--border));
-  }
-
-  .topic-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: hsl(var(--secondary));
-    color: hsl(var(--primary));
-    border-radius: 12px;
-    flex-shrink: 0;
-  }
-
-  .topic-card h4 {
-    font-size: 1rem;
-    margin: 0 0 0.35rem;
-  }
-
-  .topic-card p {
-    font-size: 0.9rem;
-    color: hsl(var(--muted-foreground));
-    margin: 0;
-    line-height: 1.5;
+  .banner-details h3 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    margin: 0.2rem 0 0.75rem;
+    line-height: 1.35;
   }
 
   /* Podcasts */

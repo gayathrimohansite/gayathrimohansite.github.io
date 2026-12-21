@@ -33,61 +33,84 @@ import { withBase } from "../lib/base";
   <!-- Consulting -->
   <section class="section build-agents-section">
     <div class="container">
-      <div class="build-agents-top">
-        <div class="build-agents-header">
-          <span class="section-badge">Consulting</span>
-          <h2>Build Your Test Agents</h2>
-          <p class="build-agents-lede">
-            Drawing on the Full Stack Testing framework, I work with teams to design and build custom AI test
-            agents for their own context — spanning both functional and non-functional quality.
-          </p>
+      <div class="build-agents-header">
+        <span class="section-badge">Consulting</span>
+        <h2>Build Your Test Agents</h2>
+        <p class="build-agents-lede">
+          Drawing on the Full Stack Testing framework, I work with teams to design and build custom AI test
+          agents for their own context — spanning both functional and non-functional quality.
+        </p>
+      </div>
+      <div class="build-agents-radial">
+        <div class="agent-column agent-column-left">
+          <div class="agent-row">
+            <div class="agent-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+            </div>
+            <div class="agent-text">
+              <h4>E2E Test Generation Agent</h4>
+              <p>Generates and maintains end-to-end test flows tailored to your application and user journeys.</p>
+            </div>
+          </div>
+          <div class="agent-row">
+            <div class="agent-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"/><polyline points="14 2 14 8 20 8"/><path d="m3 15 2 2 4-4"/></svg>
+            </div>
+            <div class="agent-text">
+              <h4>Contract Test Generation Agent</h4>
+              <p>Keeps service contracts in sync with auto-generated, consumer-driven contract tests.</p>
+            </div>
+          </div>
+          <div class="agent-row">
+            <div class="agent-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+            </div>
+            <div class="agent-text">
+              <h4>API Test Generation Agent</h4>
+              <p>Builds functional and regression API test suites straight from your specs and traffic.</p>
+            </div>
+          </div>
+          <div class="agent-row">
+            <div class="agent-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="agent-text">
+              <h4>Performance Test Generation Agent</h4>
+              <p>Builds load and performance test suites tuned to your most critical user journeys.</p>
+            </div>
+          </div>
         </div>
-        <div class="build-agents-visual">
+        <div class="build-agents-visual-center">
           <img src={withBase("/images/full-stack-testing-skills-map.png")} alt="10 full stack testing skills map" />
         </div>
-      </div>
-      <div class="build-agents-grid">
-        <div class="agent-card">
-          <div class="agent-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+        <div class="agent-column agent-column-right">
+          <div class="agent-row">
+            <div class="agent-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div class="agent-text">
+              <h4>Visual Quality Agent</h4>
+              <p>Catches unintended visual regressions across pages and components before users ever see them.</p>
+            </div>
           </div>
-          <h4>E2E Test Generation Agent</h4>
-          <p>Generates and maintains end-to-end test flows tailored to your application and user journeys.</p>
-        </div>
-        <div class="agent-card">
-          <div class="agent-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"/><polyline points="14 2 14 8 20 8"/><path d="m3 15 2 2 4-4"/></svg>
+          <div class="agent-row">
+            <div class="agent-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </div>
+            <div class="agent-text">
+              <h4>Exploratory Testing Agent</h4>
+              <p>Probes your application like a curious tester, surfacing edge cases scripted tests miss.</p>
+            </div>
           </div>
-          <h4>Contract Test Generation Agent</h4>
-          <p>Keeps service contracts in sync with auto-generated, consumer-driven contract tests.</p>
-        </div>
-        <div class="agent-card">
-          <div class="agent-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+          <div class="agent-row">
+            <div class="agent-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div class="agent-text">
+              <h4>Security & Accessibility Test Agent</h4>
+              <p>Extends coverage to the cross-functional requirements that are easiest to overlook.</p>
+            </div>
           </div>
-          <h4>API Test Generation Agent</h4>
-          <p>Builds functional and regression API test suites straight from your specs and traffic.</p>
-        </div>
-        <div class="agent-card">
-          <div class="agent-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <h4>Performance Test Generation Agent</h4>
-          <p>Builds load and performance test suites tuned to your most critical user journeys.</p>
-        </div>
-        <div class="agent-card">
-          <div class="agent-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
-          </div>
-          <h4>Data Quality Agent</h4>
-          <p>Continuously validates data pipelines and catches data quality regressions before they ship.</p>
-        </div>
-        <div class="agent-card">
-          <div class="agent-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-          </div>
-          <h4>Security & Accessibility Test Agent</h4>
-          <p>Extends coverage to the cross-functional requirements that are easiest to overlook.</p>
         </div>
       </div>
       <div class="build-agents-cta">
@@ -206,27 +229,10 @@ import { withBase } from "../lib/base";
     border-bottom: 1px solid hsl(var(--border));
   }
 
-  .build-agents-top {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 3rem;
-    align-items: center;
-    margin-bottom: 2.5rem;
-  }
-
-  @media (max-width: 860px) {
-    .build-agents-top {
-      grid-template-columns: 1fr;
-      text-align: center;
-    }
-
-    .build-agents-visual {
-      order: -1;
-    }
-  }
-
   .build-agents-header {
-    max-width: 55ch;
+    max-width: 65ch;
+    margin: 0 auto 3rem;
+    text-align: center;
   }
 
   .section-badge {
@@ -262,62 +268,85 @@ import { withBase } from "../lib/base";
     margin: 0;
   }
 
-  .build-agents-visual img {
+  .build-agents-radial {
+    display: grid;
+    grid-template-columns: 1fr minmax(240px, 320px) 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (max-width: 960px) {
+    .build-agents-radial {
+      grid-template-columns: 1fr;
+    }
+
+    .build-agents-visual-center {
+      order: -1;
+    }
+  }
+
+  .build-agents-visual-center img {
     width: 100%;
-    max-width: 340px;
     border-radius: 20px;
     box-shadow: 0 24px 48px -16px hsl(var(--foreground) / 0.2);
   }
 
-  @media (max-width: 860px) {
-    .build-agents-visual img {
-      margin: 0 auto;
-      display: block;
-    }
+  .build-agents-visual-center {
+    display: flex;
+    justify-content: center;
   }
 
-  .build-agents-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  .agent-column {
+    display: flex;
+    flex-direction: column;
     gap: 1.5rem;
-    margin-bottom: 2.5rem;
   }
 
-  .agent-card {
-    padding: 1.75rem;
-    border-radius: 16px;
-    border: 1px solid hsl(var(--border));
-    background: hsl(var(--background));
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  .agent-row {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: transform 0.2s ease;
   }
 
-  .agent-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px -10px hsl(var(--primary) / 0.3);
+  .agent-row:hover {
+    transform: translateX(4px);
+  }
+
+  .agent-column-right .agent-row:hover {
+    transform: translateX(-4px);
   }
 
   .agent-icon {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     background: hsl(var(--secondary));
     color: hsl(var(--primary));
     border-radius: 12px;
-    margin-bottom: 1rem;
   }
 
-  .agent-card h4 {
-    font-size: 1.05rem;
-    margin: 0 0 0.5rem;
+  .agent-text h4 {
+    font-size: 1rem;
+    margin: 0 0 0.3rem;
   }
 
-  .agent-card p {
+  .agent-text p {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: hsl(var(--muted-foreground));
-    line-height: 1.6;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 960px) {
+    .agent-column-right .agent-row,
+    .agent-column-left .agent-row {
+      transform: none !important;
+    }
   }
 
   .build-agents-cta {

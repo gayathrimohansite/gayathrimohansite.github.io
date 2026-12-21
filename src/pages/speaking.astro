@@ -380,14 +380,24 @@ const podcasts = [
   .video-card {
     display: flex;
     flex-direction: column;
+    border: 1px solid hsl(var(--border));
+    border-radius: 12px;
+    background: hsl(var(--card));
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .video-wrapper-small {
-    border-radius: 10px;
+  .video-card:hover {
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow: 0 6px 20px hsl(var(--primary) / 0.08);
+  }
+
+  .video-card .video-wrapper {
+    border-radius: 0;
   }
 
   .video-card-info {
-    padding: 1rem 0;
+    padding: 1.1rem 1.25rem 1.4rem;
   }
 
   .video-event {

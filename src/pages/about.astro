@@ -102,13 +102,24 @@ const capabilityRows = [
       </div>
 
       <h3 class="category-heading">Enterprise Transformation & Strategy</h3>
-      <div class="impact-grid">
+
+      <div class="stat-strip">
         {impactCards.map((card) => (
-          <div class="impact-card">
-            <div class="impact-stat">{card.stat}</div>
-            <div class="impact-label">{card.label}</div>
-            <h4>{card.title}</h4>
-            <p>{card.description}</p>
+          <div class="stat-item">
+            <div class="stat-number">{card.stat}</div>
+            <div class="stat-label">{card.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <div class="impact-brief-list">
+        {impactCards.map((card, index) => (
+          <div class="impact-brief-row">
+            <span class="brief-index">{String(index + 1).padStart(2, "0")}</span>
+            <div class="brief-content">
+              <h4>{card.title}</h4>
+              <p>{card.description}</p>
+            </div>
           </div>
         ))}
       </div>
@@ -252,8 +263,7 @@ const capabilityRows = [
 
   .long-bio-header {
     max-width: 65ch;
-    margin: 0 auto 3rem;
-    text-align: center;
+    margin: 0 0 3rem;
   }
 
   .long-bio-header h2 {
@@ -283,31 +293,22 @@ const capabilityRows = [
     margin-top: 3rem;
   }
 
-  /* Impact cards */
-  .impact-grid {
+  /* Stat strip — the numbers, scannable at a glance */
+  .stat-strip {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5rem;
+    gap: 2rem 2.5rem;
+    padding: 2rem 0;
+    margin-bottom: 2.5rem;
+    border-top: 1px solid hsl(var(--border));
+    border-bottom: 1px solid hsl(var(--border));
   }
 
-  .impact-card {
-    flex: 1 1 280px;
-    max-width: 330px;
-    padding: 1.75rem 1.5rem;
-    border-radius: 20px;
-    border: 1px solid hsl(var(--border));
-    background: hsl(var(--card));
-    box-shadow: 0 16px 32px -24px hsl(var(--foreground) / 0.25);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  .stat-item {
+    flex: 1 1 150px;
   }
 
-  .impact-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 20px 40px -20px hsl(var(--primary) / 0.3);
-  }
-
-  .impact-stat {
+  .stat-number {
     font-family: var(--font-serif);
     font-size: 2.4rem;
     font-weight: 700;
@@ -318,26 +319,56 @@ const capabilityRows = [
     color: transparent;
   }
 
-  .impact-label {
-    font-size: 0.85rem;
+  .stat-label {
+    font-size: 0.8rem;
     font-weight: 700;
     color: hsl(var(--muted-foreground));
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    margin: 0.35rem 0 1rem;
+    margin-top: 0.4rem;
+    max-width: 18ch;
   }
 
-  .impact-card h4 {
+  /* Brief list — the narrative behind each number */
+  .impact-brief-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .impact-brief-row {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .brief-index {
+    flex-shrink: 0;
+    width: 2.6rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: hsl(var(--primary) / 0.5);
+  }
+
+  .brief-content h4 {
     font-size: 1.05rem;
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.4rem;
     line-height: 1.35;
   }
 
-  .impact-card p {
+  .brief-content p {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: hsl(var(--muted-foreground));
-    line-height: 1.6;
+    line-height: 1.65;
+    max-width: 65ch;
+  }
+
+  @media (max-width: 600px) {
+    .impact-brief-row {
+      gap: 0.75rem;
+    }
   }
 
   /* Capability rows */

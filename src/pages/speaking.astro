@@ -37,6 +37,13 @@ const talksWithVideos = [
 // Speaking engagements without videos
 const otherTalks = [
   {
+    title: "When AI Joins the Test Team: Promise, Pitfalls, and the Future of Software Quality",
+    event: "JaSST'26 Tokyo",
+    date: "March 19, 2026",
+    type: "Keynote",
+    detailsUrl: "https://jasst.jp/tokyo/26-about/"
+  },
+  {
     title: "Evolutionary Testing Strategy",
     event: "Test Istanbul 2023",
     date: "October 5, 2023",
@@ -71,24 +78,19 @@ const podcasts = [
   <!-- Upcoming Event Banner -->
   <section class="upcoming-banner">
     <div class="container">
-      <a href="https://jasst.jp/tokyo/26-about/" target="_blank" rel="noreferrer" class="banner-link">
+      <a href="https://qconlondon.com/presentation/apr2027/agentic-quality-engineering-capabilities-trends-costs-and-what-else-has-be" target="_blank" rel="noreferrer" class="banner-link">
         <div class="banner-content">
-          <span class="banner-badge">Keynote</span>
-          <img
-            src={withBase("/images/jasst26-tokyo-banner.png")}
-            alt="JaSST'26 Tokyo - Software Testing Symposium 2026"
-            class="banner-image"
-          />
+          <span class="banner-badge">Upcoming Talk</span>
           <div class="banner-details">
-            <h2>When AI Joins the Test Team: Promise, Pitfalls, and the Future of Software Quality</h2>
+            <h2>Agentic Quality Engineering: Capabilities, Trends, Costs, and What Else Has to Be True</h2>
             <p class="banner-meta">
               <span class="banner-date">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-                March 19, 2026
+                April 13–16, 2027
               </span>
               <span class="banner-location">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                Tokyo, Japan
+                QCon London, QEII Centre
               </span>
             </p>
             <span class="banner-cta">Learn more →</span>
@@ -268,13 +270,6 @@ const podcasts = [
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-  }
-
-  .banner-image {
-    width: 100%;
-    max-width: 600px;
-    height: auto;
-    border-radius: 8px;
   }
 
   .banner-details h2 {

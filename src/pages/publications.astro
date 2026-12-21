@@ -12,7 +12,8 @@ const books = {
     publisher: "O'Reilly Media",
     year: "2026",
     description: "Fully updated with comprehensive AI coverage, 40+ testing tools, and practical hands-on examples for modern software teams.",
-    link: "https://www.oreilly.com/library/view/full-stack-testing/9798341636934/"
+    link: "https://www.oreilly.com/library/view/full-stack-testing/9798341636934/",
+    amazonLink: ""
   },
   firstEdition: {
     title: "Full Stack Testing",
@@ -134,7 +135,10 @@ const secondEditionTestimonials = [
   <section class="book-hero-section">
     <div class="container book-hero-grid">
       <div class="book-info">
-        <p class="eyebrow">{books.secondEdition.edition} — {books.secondEdition.status}</p>
+        <span class="launch-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+          {books.secondEdition.edition} · {books.secondEdition.status}
+        </span>
         <h2 class="book-title">{books.secondEdition.title}</h2>
         <p class="book-subtitle">{books.secondEdition.subtitle}</p>
         <p class="book-description">
@@ -161,67 +165,24 @@ const secondEditionTestimonials = [
             target="_blank"
             rel="noreferrer"
           >
-            Now Available
+            Now Available on O'Reilly
           </a>
+          {books.secondEdition.amazonLink && (
+            <a
+              class="button secondary"
+              href={books.secondEdition.amazonLink}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Buy on Amazon
+            </a>
+          )}
         </div>
       </div>
       <div class="book-hero-media">
         <div class="book-cover-wrapper">
+          <span class="new-ribbon">New Release</span>
           <img src={withBase("/images/full-stack-testing-2e-author.jpg")} alt="Gayathri Mohan holding the Full Stack Testing, 2nd Edition book" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2nd Edition Testimonials -->
-  <section class="section testimonials-section">
-    <div class="container">
-      <h2>Praise for Full Stack Testing, 2nd Edition</h2>
-      <p class="muted section-subtitle">What industry leaders are saying about the new edition</p>
-      <div class="testimonials-grid">
-        {secondEditionTestimonials.map((testimonial) => (
-          <blockquote class="testimonial-card">
-            <div class="testimonial-avatar">
-              <img src={withBase(testimonial.photo)} alt={testimonial.name} loading="lazy" />
-            </div>
-            <div class="testimonial-body">
-              <p class="testimonial-quote">"{testimonial.quote}"</p>
-              <footer class="testimonial-footer">
-                <cite class="testimonial-name">{testimonial.name}</cite>
-                <span class="testimonial-title">{testimonial.title}</span>
-              </footer>
-            </div>
-          </blockquote>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Who This Book Is For -->
-  <section class="section">
-    <div class="container">
-      <h2>Who This Book Is For</h2>
-      <div class="audience-grid">
-        <div class="audience-card">
-          <div class="audience-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h3>Testing Beginners</h3>
-          <p>New to software testing and looking to build a solid foundation across all testing disciplines.</p>
-        </div>
-        <div class="audience-card">
-          <div class="audience-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </div>
-          <h3>Developers & DevOps</h3>
-          <p>Application developers or DevOps engineers whose responsibilities overlap with testing.</p>
-        </div>
-        <div class="audience-card">
-          <div class="audience-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-          </div>
-          <h3>Engineering and Testing Leaders</h3>
-          <p>Team leaders looking to adopt AI for functional and non-functional testing and automation.</p>
         </div>
       </div>
     </div>
@@ -268,6 +229,30 @@ const secondEditionTestimonials = [
         <div class="edition-cover">
           <img src={withBase("/images/full-stack-testing-translations.jpg")} alt="Full Stack Testing book translated into multiple languages" />
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2nd Edition Testimonials -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <h2>Praise for Full Stack Testing, 2nd Edition</h2>
+      <p class="muted section-subtitle">What industry leaders are saying about the new edition</p>
+      <div class="testimonials-grid">
+        {secondEditionTestimonials.map((testimonial) => (
+          <blockquote class="testimonial-card">
+            <div class="testimonial-avatar">
+              <img src={withBase(testimonial.photo)} alt={testimonial.name} loading="lazy" />
+            </div>
+            <div class="testimonial-body">
+              <p class="testimonial-quote">"{testimonial.quote}"</p>
+              <footer class="testimonial-footer">
+                <cite class="testimonial-name">{testimonial.name}</cite>
+                <span class="testimonial-title">{testimonial.title}</span>
+              </footer>
+            </div>
+          </blockquote>
+        ))}
       </div>
     </div>
   </section>
@@ -336,15 +321,64 @@ const secondEditionTestimonials = [
 
   /* Book Hero Section */
   .book-hero-section {
-    background: hsl(var(--secondary) / 0.3);
-    padding: 3rem 0;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.14) 0%, hsl(var(--primary) / 0.04) 55%, hsl(var(--secondary) / 0.35) 100%);
+    padding: 4rem 0;
+    border-top: 1px solid hsl(var(--primary) / 0.15);
+    border-bottom: 1px solid hsl(var(--primary) / 0.15);
+  }
+
+  .book-hero-section::before,
+  .book-hero-section::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .book-hero-section::before {
+    top: -140px;
+    right: -100px;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.22) 0%, transparent 70%);
+  }
+
+  .book-hero-section::after {
+    bottom: -160px;
+    left: -120px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.14) 0%, transparent 70%);
   }
 
   .book-hero-grid {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 3rem;
     align-items: center;
+  }
+
+  .launch-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.75) 100%);
+    color: hsl(var(--primary-foreground));
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    box-shadow: 0 6px 16px hsl(var(--primary) / 0.35);
+    margin-bottom: 1rem;
+  }
+
+  .launch-badge svg {
+    flex-shrink: 0;
   }
 
   .book-info {
@@ -448,50 +482,41 @@ const secondEditionTestimonials = [
   .book-cover-wrapper {
     position: relative;
     display: inline-block;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .book-cover-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.2) 100%);
+    z-index: -1;
   }
 
   .book-cover-wrapper img {
+    display: block;
     width: 280px;
-    border-radius: 12px;
-    box-shadow: 0 24px 48px -16px hsl(var(--foreground) / 0.25);
+    border-radius: 14px;
+    border: 4px solid hsl(var(--background));
+    box-shadow: 0 32px 56px -18px hsl(var(--primary) / 0.5), 0 14px 28px -12px hsl(var(--foreground) / 0.3);
   }
 
-  /* Audience Grid */
-  .audience-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-  }
-
-  .audience-card {
-    padding: 1.5rem;
-    border-radius: 16px;
-    border: 1px solid hsl(var(--border));
-    background: hsl(var(--card));
-  }
-
-  .audience-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: hsl(var(--secondary));
-    color: hsl(var(--primary));
-    border-radius: 12px;
-    margin-bottom: 1rem;
-  }
-
-  .audience-card h3 {
-    font-size: 1.1rem;
-    margin: 0 0 0.5rem;
-  }
-
-  .audience-card p {
-    margin: 0;
-    color: hsl(var(--muted-foreground));
-    font-size: 0.95rem;
+  .new-ribbon {
+    position: absolute;
+    top: 18px;
+    right: -38px;
+    transform: rotate(45deg);
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.4rem 2.75rem;
+    box-shadow: 0 4px 10px hsl(var(--foreground) / 0.25);
+    z-index: 2;
   }
 
   /* Edition Section */

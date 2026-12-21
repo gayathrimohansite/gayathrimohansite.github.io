@@ -17,7 +17,10 @@ import { withBase } from "../lib/base";
           Building effective feedback loops in the AI era
         </p>
         <p class="hero-description">
-          I help enterprise teams and start-ups get quality engineering right in the AI era — from agentic testing strategy to building effective feedback loops and enabling teams with seamless automated continuous delivery. Whether it's consulting, a training session, or building test agents, my goal is the same: make quality practices that actually hold up at scale.
+          I help enterprise teams and start-ups get quality engineering right in the AI era — from agentic testing strategy to building effective feedback loops and enabling teams with seamless automated continuous delivery.
+        </p>
+        <p class="hero-description">
+          Whether it's consulting, a training session, or building test agents, my goal is the same: make quality practices that actually hold up at scale.
         </p>
         <div class="cta-row">
           <a class="button primary" href={withBase("/contact")}>Let's talk!</a>
@@ -201,11 +204,15 @@ import { withBase } from "../lib/base";
   }
 
   .hero-description {
-    font-size: 1.25rem;
+    font-size: 1.05rem;
     color: hsl(var(--muted-foreground));
     max-width: 50ch;
-    margin-bottom: 1.5rem;
+    margin: 0 0 1rem;
     font-weight: 600;
+  }
+
+  .hero-description:last-of-type {
+    margin-bottom: 1.5rem;
   }
 
   @media (max-width: 800px) {

@@ -2,62 +2,69 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { withBase } from "../lib/base";
 
-// Speaking engagements with videos
-const talksWithVideos = [
-  {
-    title: "Evolutionary Testing Strategy",
-    event: "Øredev 2023",
-    date: "November 8, 2023",
-    videoId: "I3YQnBsc874",
-    detailsUrl: "https://oredev.org"
-  },
-  {
-    title: "How to Approach Continuous Testing of Cross-Functional Requirements?",
-    event: "Selenium Conf 2022",
-    date: "July 30, 2022",
-    videoId: "i--RzR1hwek",
-    detailsUrl: "https://confengine.com/conferences/selenium-conf-2022/proposal/16672/how-to-approach-continuous-testing-of-cross-functional-requirements"
-  },
-  {
-    title: "Continuous Testing Strategy for CFRs",
-    event: "Agile Testing Alliance 2023",
-    date: "December 10, 2022",
-    videoId: "ziNgF_iL_J8",
-    detailsUrl: "https://gtr.agiletestingalliance.org/"
-  },
-  {
-    title: "Building a Full Stack Testing CI/CD Pipeline",
-    event: "Konfhub Meetup",
-    date: "June 25, 2022",
-    videoId: "sQuIhkDJRIw",
-    detailsUrl: null
-  }
-];
-
-// Speaking engagements without videos
-const otherTalks = [
+// All keynotes & talks, sorted latest to oldest (sortDate drives the order;
+// date is the display string, which can be less precise, e.g. "October 2022")
+const talks = [
   {
     title: "When AI Joins the Test Team: Promise, Pitfalls, and the Future of Software Quality",
     event: "JaSST'26 Tokyo",
     date: "March 19, 2026",
+    sortDate: "2026-03-19",
     type: "Keynote",
+    image: "/images/jasst26-tokyo-banner.png",
     detailsUrl: "https://jasst.jp/tokyo/26-about/"
+  },
+  {
+    title: "Evolutionary Testing Strategy",
+    event: "Øredev 2023",
+    date: "November 8, 2023",
+    sortDate: "2023-11-08",
+    videoId: "I3YQnBsc874",
+    detailsUrl: "https://oredev.org"
   },
   {
     title: "Evolutionary Testing Strategy",
     event: "Test Istanbul 2023",
     date: "October 5, 2023",
+    sortDate: "2023-10-05",
     type: "Keynote",
+    image: "/images/test-istanbul-logo.png",
     detailsUrl: "https://testistanbul.org/gayathri-mohan-2023/"
+  },
+  {
+    title: "Continuous Testing Strategy for CFRs",
+    event: "Agile Testing Alliance 2023",
+    date: "December 10, 2022",
+    sortDate: "2022-12-10",
+    videoId: "ziNgF_iL_J8",
+    detailsUrl: "https://gtr.agiletestingalliance.org/"
   },
   {
     title: "Why Full-Stack Testing Matters",
     event: "Thoughtworks Technology Podcast",
     date: "October 2022",
+    sortDate: "2022-10-15",
     type: "Podcast",
+    image: "/images/thoughtworks-podcast-full-stack-testing.jpeg",
     detailsUrl: "https://www.thoughtworks.com/en-sg/insights/podcasts/technology-podcasts/why-full-stack-testing-matters"
+  },
+  {
+    title: "How to Approach Continuous Testing of Cross-Functional Requirements?",
+    event: "Selenium Conf 2022",
+    date: "July 30, 2022",
+    sortDate: "2022-07-30",
+    videoId: "i--RzR1hwek",
+    detailsUrl: "https://confengine.com/conferences/selenium-conf-2022/proposal/16672/how-to-approach-continuous-testing-of-cross-functional-requirements"
+  },
+  {
+    title: "Building a Full Stack Testing CI/CD Pipeline",
+    event: "Konfhub Meetup",
+    date: "June 25, 2022",
+    sortDate: "2022-06-25",
+    videoId: "sQuIhkDJRIw",
+    detailsUrl: null
   }
-];
+].sort((a, b) => (a.sortDate < b.sortDate ? 1 : -1));
 
 // Podcasts
 const podcasts = [
@@ -80,8 +87,11 @@ const podcasts = [
     <div class="container">
       <a href="https://qconlondon.com/presentation/apr2027/agentic-quality-engineering-capabilities-trends-costs-and-what-else-has-be" target="_blank" rel="noreferrer" class="banner-link">
         <div class="banner-content">
-          <span class="banner-badge">Upcoming Talk</span>
+          <div class="banner-image">
+            <img src={withBase("/images/qcon-london-2027-banner.jpg")} alt="QCon London 2027" loading="eager" />
+          </div>
           <div class="banner-details">
+            <span class="banner-badge">Upcoming Talk</span>
             <h2>Agentic Quality Engineering: Capabilities, Trends, Costs, and What Else Has to Be True</h2>
             <p class="banner-meta">
               <span class="banner-date">
@@ -105,33 +115,25 @@ const podcasts = [
     <div class="container">
       <h2>Keynotes & Talks</h2>
       <div class="videos-grid">
-        {talksWithVideos.map((talk) => (
+        {talks.map((talk) => (
           <div class="video-card">
-            <div class="video-wrapper video-wrapper-small">
-              <iframe
-                src={`https://www.youtube.com/embed/${talk.videoId}`}
-                title={talk.title}
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-              ></iframe>
-            </div>
+            {talk.videoId ? (
+              <div class="video-wrapper video-wrapper-small">
+                <iframe
+                  src={`https://www.youtube.com/embed/${talk.videoId}`}
+                  title={talk.title}
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            ) : (
+              <div class="video-wrapper video-wrapper-small image-wrapper">
+                <img src={withBase(talk.image)} alt={talk.event} loading="lazy" />
+                {talk.type && <span class="talk-type-badge">{talk.type}</span>}
+              </div>
+            )}
             <div class="video-card-info">
-              <span class="video-event">{talk.event}</span>
-              <h3>{talk.title}</h3>
-              <span class="video-date">{talk.date}</span>
-              {talk.detailsUrl && (
-                <a href={talk.detailsUrl} target="_blank" rel="noreferrer" class="details-link">
-                  Details →
-                </a>
-              )}
-            </div>
-          </div>
-        ))}
-        {otherTalks.map((talk) => (
-          <div class="talk-card">
-            <div class="talk-type-badge">{talk.type}</div>
-            <div class="talk-card-info">
               <span class="video-event">{talk.event}</span>
               <h3>{talk.title}</h3>
               <span class="video-date">{talk.date}</span>
@@ -255,8 +257,41 @@ const podcasts = [
 
   .banner-content {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .banner-image {
+    flex-shrink: 0;
+    width: 280px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px hsl(var(--primary) / 0.15);
+  }
+
+  .banner-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .banner-details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  @media (max-width: 700px) {
+    .banner-content {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+    }
+
+    .banner-image {
+      width: 100%;
+    }
   }
 
   .banner-badge {
@@ -377,43 +412,37 @@ const podcasts = [
     font-size: 0.9rem;
   }
 
-  /* Talk Cards (non-video) */
-  .talk-card {
+  /* Image wrapper (talks without video) */
+  .image-wrapper {
+    background: hsl(var(--background));
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .image-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     padding: 1.5rem;
-    border-radius: 12px;
-    border: 1px solid hsl(var(--border));
-    background: hsl(var(--card));
   }
 
   .talk-type-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
     display: inline-flex;
-    align-self: flex-start;
-    background: hsl(var(--secondary));
-    color: hsl(var(--primary));
-    padding: 0.35rem 0.75rem;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    padding: 0.3rem 0.65rem;
     border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.7rem;
+    font-weight: 700;
     text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-
-  .talk-card-info {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .talk-card-info h3 {
-    font-size: 1.1rem;
-    margin: 0.35rem 0 0.5rem;
-    line-height: 1.4;
-  }
-
-  .talk-card .details-link {
-    margin-top: 0.5rem;
-    font-size: 0.9rem;
+    letter-spacing: 0.03em;
   }
 
   /* Topics Section */

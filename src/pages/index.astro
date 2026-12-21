@@ -14,10 +14,13 @@ import { withBase } from "../lib/base";
         <p class="eyebrow">Builder • Trainer • Author • Speaker</p>
         <h1>Gayathri Mohan</h1>
         <p class="hero-tagline">
-          Making quality engineering work at enterprise scale
+          Building effective feedback loops in the AI era
         </p>
         <p class="hero-description">
-          I help teams and organizations get quality engineering right — from strategy and continuous delivery to navigating the shift to agentic testing. Whether it's a training session, a transformation program, or a keynote, my goal is the same: make quality practices that actually hold up at scale.
+          I help enterprise teams and start-ups get quality engineering right in the AI era — from agentic testing strategy to building effective feedback loops and enabling teams with seamless automated continuous delivery.
+        </p>
+        <p class="hero-description">
+          Whether it's consulting, a training session, or building test agents, my goal is the same: make quality practices that actually hold up at scale.
         </p>
         <div class="cta-row">
           <a class="button primary" href={withBase("/contact")}>Let's talk!</a>
@@ -201,11 +204,15 @@ import { withBase } from "../lib/base";
   }
 
   .hero-description {
-    font-size: 1.25rem;
+    font-size: 1.05rem;
     color: hsl(var(--muted-foreground));
     max-width: 50ch;
-    margin-bottom: 1.5rem;
+    margin: 0 0 1rem;
     font-weight: 600;
+  }
+
+  .hero-description:last-of-type {
+    margin-bottom: 1.5rem;
   }
 
   @media (max-width: 800px) {
@@ -233,7 +240,7 @@ import { withBase } from "../lib/base";
 
   /* Build Your Test Agents / Consulting */
   .build-agents-section {
-    background: linear-gradient(135deg, hsl(var(--primary) / 0.08) 0%, hsl(var(--primary) / 0.14) 100%);
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.08) 0%, hsl(var(--accent) / 0.14) 100%);
     border-top: 1px solid hsl(var(--border));
     border-bottom: 1px solid hsl(var(--border));
   }
@@ -337,6 +344,12 @@ import { withBase } from "../lib/base";
     background: hsl(var(--secondary));
     color: hsl(var(--primary));
     border-radius: 12px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .agent-row:hover .agent-icon {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
   }
 
   .agent-text h4 {

@@ -5,49 +5,49 @@
 :root {
   color-scheme: light;
   --background: 0 0% 100%;
-  --foreground: 0 0% 0%;
+  --foreground: 0 0% 7%;
   --card: 0 0% 100%;
-  --card-foreground: 0 0% 0%;
+  --card-foreground: 0 0% 7%;
   --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 0%;
-  --primary: 187 100% 16%;
+  --popover-foreground: 0 0% 7%;
+  --primary: 350 78% 42%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 187 60% 96%;
-  --secondary-foreground: 0 0% 0%;
-  --muted: 187 50% 96%;
-  --muted-foreground: 0 0% 25%;
-  --accent: 187 60% 96%;
-  --accent-foreground: 0 0% 0%;
+  --secondary: 38 100% 95%;
+  --secondary-foreground: 0 0% 7%;
+  --muted: 36 45% 96%;
+  --muted-foreground: 0 0% 32%;
+  --accent: 42 96% 50%;
+  --accent-foreground: 0 0% 7%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
-  --border: 187 40% 88%;
-  --input: 187 40% 88%;
-  --ring: 187 100% 16%;
+  --border: 36 30% 88%;
+  --input: 36 30% 88%;
+  --ring: 350 78% 42%;
   --radius: 999px;
   --font-sans: "Open Sans", system-ui, -apple-system, sans-serif;
   --font-serif: "Spectral", "Georgia", serif;
 }
 
 .dark {
-  --background: 187 20% 8%;
+  --background: 0 0% 7%;
   --foreground: 0 0% 98%;
-  --card: 187 20% 10%;
+  --card: 0 0% 10%;
   --card-foreground: 0 0% 98%;
-  --popover: 187 20% 10%;
+  --popover: 0 0% 10%;
   --popover-foreground: 0 0% 98%;
-  --primary: 187 100% 25%;
+  --primary: 350 82% 52%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 187 15% 18%;
+  --secondary: 0 0% 16%;
   --secondary-foreground: 0 0% 98%;
-  --muted: 187 15% 18%;
+  --muted: 0 0% 16%;
   --muted-foreground: 0 0% 70%;
-  --accent: 187 15% 18%;
-  --accent-foreground: 0 0% 98%;
+  --accent: 42 96% 55%;
+  --accent-foreground: 0 0% 7%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
-  --border: 187 15% 20%;
-  --input: 187 15% 20%;
-  --ring: 187 100% 25%;
+  --border: 0 0% 20%;
+  --input: 0 0% 20%;
+  --ring: 350 82% 52%;
 }
 
 * {
@@ -107,7 +107,7 @@ a:focus {
 }
 
 .page-content {
-  padding: 2.5rem 0 4rem;
+  padding: 0;
 }
 
 .site-footer {

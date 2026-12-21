@@ -34,6 +34,7 @@ const featuredArticle = {
   publication: "martinfowler.com",
   coAuthor: "Jim Gumbley",
   date: "May 2025",
+  image: "/images/martin-fowler-threat-modelling.png",
   link: "https://martinfowler.com/articles/agile-threat-modelling.html"
 };
 
@@ -45,6 +46,7 @@ const articles = [
     publication: "Thoughtworks",
     coAuthor: "Jonathan Deeming",
     date: "September 2023",
+    image: "/images/evolutionary-testing-strategy.jpg",
     link: "https://www.thoughtworks.com/en-br/insights/articles/evolutionary-testing-strategy"
   },
   {
@@ -52,6 +54,7 @@ const articles = [
     description: "Foundational testing principles that remain relevant across technology domains, from end-user focus to defect prevention.",
     publication: "Thoughtworks",
     date: "July 2021",
+    image: "/images/thoughtworks-article-generic.jpg",
     link: "https://www.thoughtworks.com/en-es/insights/blog/testing/seven-guiding-principles-testing"
   },
   {
@@ -59,6 +62,7 @@ const articles = [
     description: "How QA professionals can transform from gatekeepers to quality advocates, enabling teams to build quality in from the start.",
     publication: "Thoughtworks",
     date: "2022",
+    image: "/images/thoughtworks-article-generic.jpg",
     link: "https://www.thoughtworks.com/en-br/insights/blog/testing/qa-catalyst-quality-first-software"
   },
   {
@@ -66,12 +70,14 @@ const articles = [
     description: "A framework for testing Internet of Things products, visualizing system parameters to derive meaningful test scenarios across complex state combinations.",
     publication: "Thoughtworks",
     date: "April 2017",
+    image: "/images/thoughtworks-article-generic.jpg",
     link: "https://www.thoughtworks.com/en-gb/insights/blog/iot-testing-atlas"
   },
   {
     title: "Continuous Delivery for Mobile Applications",
     description: "A practical guide to implementing continuous delivery practices for mobile app development, covering testing strategies and automation pipelines.",
     publication: "Thoughtworks",
+    image: "/images/continuous-delivery-mobile.jpg",
     link: "https://info.thoughtworks.com/rs/thoughtworks2/images/ebook-agile-software-testing.pdf"
   }
 ];
@@ -105,38 +111,6 @@ const secondEditionTestimonials = [
   }
 ];
 
-const testimonials = [
-  {
-    quote: "Like the proverbial blindfolded team members trying to individually feel their way to understanding an elephant, Gayathri's book provides the necessary perspective for teams to understand a holistic view of testing. While individual testing yields positive results, understanding the full stack enables better whole-project outcomes.",
-    name: "Neal Ford",
-    title: "Director/Software Architect at Thoughtworks, author of Software Architecture: The Hard Parts"
-  },
-  {
-    quote: "From manual exploratory testing to creating test strategies across various quality dimensions and working with emerging technologies, this book covers a lot of ground for beginner as well as experienced quality analysts. Gayathri has done a phenomenal job of distilling just enough theory to introduce the topic and follow it with practical examples so you can apply them in your projects with existing tools and frameworks.",
-    name: "Bharani Subramaniam",
-    title: "Head of Technology, Thoughtworks India"
-  },
-  {
-    quote: "An expansive survey of testing strategies and patterns that covers its subject in both breadth and depth. The theoretical underpinnings of various forms of testing are backed by practical, hands-on examples in several chapters. Gayathri's book should find its way to the desktops of people who write (and, therefore, are bound to test) software.",
-    name: "Saleem Siddiqui",
-    title: "Author of Learning Test-Driven Development"
-  },
-  {
-    quote: "The term full stack development refers to additional skills a developer should have to carry out their job. Full stack testing pertains to the software being tested, and it encompasses all technologies, processes, people skills, and various types of testing that are to be performed to make software better. Full Stack Testing by Gayathri Mohan insightfully covers these multifaceted topics, empowering readers to deliver high-quality software.",
-    name: "Srinivasan Desikan",
-    title: "Adjunct Professor, author of Software Testing: Principles and Practices"
-  },
-  {
-    quote: "This book provides a bird's-eye view of full stack testing and will help you learn about testing and enhance corporate processes related to software testing. I would recommend the book to quality assurance engineers, technical project managers, and software architects. The book gives a railway map of different paths and approaches that can be applied and investigated depending on the application scope, budget, and time frames.",
-    name: "Nigar Akif Movsumova",
-    title: "Software Engineer at EPAM Systems"
-  },
-  {
-    quote: "This is the first attempt I have seen to bring all the various software testing disciplines together in a single publication… this is a book I would gladly add to my IT reference library.",
-    name: "Ian Molyneaux",
-    title: "Author of O'Reilly's The Art of Application Performance Testing"
-  }
-];
 ---
 
 <BaseLayout title="Publications" description="Books, articles, and publications by Gayathri Mohan on software testing, quality engineering, and AI-driven development.">
@@ -145,7 +119,7 @@ const testimonials = [
   <section class="container hero">
     <p class="eyebrow">Publications</p>
     <h1>Books, articles, and frameworks for quality engineering</h1>
-    <p class="hero-description">
+    <p class="hero-description full-width">
       Practical guidance on enterprise testing strategy, assisted to autonomous AI
       testing workflows, and quality engineering frameworks tailored for continuous delivery.
     </p>
@@ -188,7 +162,7 @@ const testimonials = [
       </div>
       <div class="book-hero-media">
         <div class="book-cover-wrapper">
-          <img src={withBase("/images/full-stack-testing-cover-2e.webp")} alt="Full Stack Testing, 2nd Edition book cover" />
+          <img src={withBase("/images/full-stack-testing-2e-author.jpg")} alt="Gayathri Mohan holding the Full Stack Testing, 2nd Edition book" />
         </div>
       </div>
     </div>
@@ -288,42 +262,28 @@ const testimonials = [
     </div>
   </section>
 
-  <!-- Testimonials -->
-  <section class="section testimonials-section">
-    <div class="container">
-      <h2>Praise for Full Stack Testing, 1st Edition</h2>
-      <p class="muted section-subtitle">What industry leaders are saying about the book</p>
-      <div class="testimonials-grid">
-        {testimonials.map((testimonial) => (
-          <blockquote class="testimonial-card">
-            <p class="testimonial-quote">"{testimonial.quote}"</p>
-            <footer class="testimonial-footer">
-              <cite class="testimonial-name">{testimonial.name}</cite>
-              <span class="testimonial-title">{testimonial.title}</span>
-            </footer>
-          </blockquote>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- Featured Article -->
   <section class="section featured-section">
     <div class="container">
-      <div class="featured-article">
-        <div class="featured-badge">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Featured on martinfowler.com
+      <a class="banner-link" href={featuredArticle.link} target="_blank" rel="noreferrer">
+        <div class="banner-content">
+          <div class="banner-image martin-fowler-image">
+            <img src={withBase(featuredArticle.image)} alt={featuredArticle.title} loading="eager" />
+          </div>
+          <div class="banner-details">
+            <span class="featured-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Featured on martinfowler.com
+            </span>
+            <h2>{featuredArticle.title}</h2>
+            <p class="banner-meta">
+              Co-authored with {featuredArticle.coAuthor} • {featuredArticle.date}
+            </p>
+            <p class="muted">{featuredArticle.description}</p>
+            <span class="banner-cta">Read on martinfowler.com →</span>
+          </div>
         </div>
-        <h2>{featuredArticle.title}</h2>
-        <p class="featured-meta">
-          Co-authored with {featuredArticle.coAuthor} • {featuredArticle.date}
-        </p>
-        <p class="featured-description">{featuredArticle.description}</p>
-        <a class="button primary" href={featuredArticle.link} target="_blank" rel="noreferrer">
-          Read on martinfowler.com →
-        </a>
-      </div>
+      </a>
     </div>
   </section>
 
@@ -331,19 +291,24 @@ const testimonials = [
   <section class="section">
     <div class="container">
       <h2>Articles & Publications</h2>
-      <div class="articles-grid">
+      <div class="articles-stack">
         {articles.map((article) => (
-          <article class="article-card">
-            <div class="article-publication">{article.publication}</div>
-            <h3>{article.title}</h3>
-            <p class="article-meta">
-              {article.coAuthor ? `Co-authored with ${article.coAuthor} • ` : ""}{article.date}
-            </p>
-            <p class="muted">{article.description}</p>
-            <a href={article.link} target="_blank" rel="noreferrer" class="article-link">
-              Read article →
-            </a>
-          </article>
+          <a class="banner-link" href={article.link} target="_blank" rel="noreferrer">
+            <div class="banner-content">
+              <div class="banner-image">
+                <img src={withBase(article.image)} alt={article.title} loading="lazy" />
+              </div>
+              <div class="banner-details">
+                <span class="talk-kicker">{article.publication}</span>
+                <h3>{article.title}</h3>
+                <p class="banner-meta">
+                  {article.coAuthor ? `Co-authored with ${article.coAuthor} • ` : ""}{article.date}
+                </p>
+                <p class="muted">{article.description}</p>
+                <span class="banner-cta">Read article →</span>
+              </div>
+            </div>
+          </a>
         ))}
       </div>
     </div>
@@ -353,8 +318,8 @@ const testimonials = [
 
 <style>
   /* Hero */
-  .hero-description {
-    max-width: 55ch;
+  .hero p.hero-description.full-width {
+    max-width: none;
     color: hsl(var(--muted-foreground));
     font-size: 1.1rem;
   }
@@ -601,19 +566,95 @@ const testimonials = [
     color: hsl(var(--muted-foreground));
   }
 
-  /* Featured Article */
+  /* Featured Article & Articles — banner-row layout, matching the Speaking page talks */
   .featured-section {
     background: linear-gradient(135deg, hsl(var(--primary) / 0.05) 0%, hsl(var(--primary) / 0.1) 100%);
   }
 
-  .featured-article {
-    max-width: 700px;
+  .banner-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .banner-link:hover {
+    color: inherit;
+  }
+
+  .banner-content {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    background: hsl(var(--background));
+    border: 1px solid hsl(var(--border));
+    border-radius: 20px;
+    padding: 1.75rem 2.25rem;
+    box-shadow: 0 12px 32px -20px hsl(var(--foreground) / 0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .featured-section .banner-content {
+    border-color: hsl(var(--primary) / 0.2);
+    box-shadow: 0 12px 32px hsl(var(--primary) / 0.12);
+  }
+
+  .banner-link:hover .banner-content {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 44px -20px hsl(var(--foreground) / 0.3);
+    border-color: hsl(var(--primary) / 0.4);
+  }
+
+  .featured-section .banner-link:hover .banner-content {
+    box-shadow: 0 18px 44px hsl(var(--primary) / 0.2);
+  }
+
+  .banner-image {
+    flex-shrink: 0;
+    width: 300px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px hsl(var(--foreground) / 0.12);
+    background: hsl(var(--secondary));
+  }
+
+  .banner-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: none;
+  }
+
+  .martin-fowler-image img {
+    object-fit: contain;
+    padding: 1.25rem;
+    background: hsl(var(--background));
+  }
+
+  .banner-details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  @media (max-width: 700px) {
+    .banner-content {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.25rem;
+      padding: 1.5rem;
+    }
+
+    .banner-image {
+      width: 100%;
+    }
   }
 
   .featured-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    align-self: flex-start;
     background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
     padding: 0.5rem 1rem;
@@ -623,76 +664,58 @@ const testimonials = [
     margin-bottom: 1rem;
   }
 
-  .featured-article h2 {
+  .banner-details h2 {
     font-family: var(--font-serif);
-    font-size: 2rem;
+    font-size: 1.8rem;
     margin: 0 0 0.5rem;
+    line-height: 1.3;
   }
 
-  .featured-meta {
-    font-size: 0.95rem;
-    color: hsl(var(--muted-foreground));
-    margin: 0 0 1rem;
+  .banner-details h3 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    margin: 0.2rem 0 0.75rem;
+    line-height: 1.35;
   }
 
-  .featured-description {
-    font-size: 1.1rem;
-    line-height: 1.7;
-    margin: 0 0 1.5rem;
-  }
-
-  /* Articles Grid */
-  .articles-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-  }
-
-  .article-card {
-    padding: 1.5rem;
-    border-radius: 16px;
-    border: 1px solid hsl(var(--border));
-    background: hsl(var(--card));
-    display: flex;
-    flex-direction: column;
-  }
-
-  .article-publication {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: hsl(var(--primary));
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .article-card h3 {
-    font-size: 1.15rem;
-    margin: 0.5rem 0;
-    line-height: 1.4;
-  }
-
-  .article-meta {
+  .talk-kicker {
+    display: block;
     font-size: 0.85rem;
+    color: hsl(var(--primary));
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  .banner-meta {
+    font-size: 0.95rem;
     color: hsl(var(--muted-foreground));
     margin: 0 0 0.75rem;
   }
 
-  .article-card .muted {
-    flex: 1;
-    font-size: 0.95rem;
-    margin: 0;
+  .banner-details .muted {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0 0 1rem;
   }
 
-  .article-link {
-    display: inline-block;
-    margin-top: 1rem;
+  .banner-cta {
+    display: inline-flex;
+    align-items: center;
     color: hsl(var(--primary));
-    font-weight: 500;
-    font-size: 0.95rem;
+    font-weight: 700;
   }
 
-  .article-link:hover {
+  .banner-link:hover .banner-cta {
     text-decoration: underline;
+  }
+
+  /* Articles list */
+  .articles-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
   }
 </style>

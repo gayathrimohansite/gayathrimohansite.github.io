@@ -115,11 +115,11 @@ const capabilityRows = [
       <div class="impact-brief-list">
         {impactCards.map((card, index) => (
           <div class="impact-brief-row">
-            <span class="brief-index">{String(index + 1).padStart(2, "0")}</span>
-            <div class="brief-content">
+            <div class="brief-heading">
+              <span class="brief-index">{String(index + 1).padStart(2, "0")}</span>
               <h4>{card.title}</h4>
-              <p>{card.description}</p>
             </div>
+            <p class="brief-description">{card.description}</p>
           </div>
         ))}
       </div>
@@ -336,41 +336,64 @@ const capabilityRows = [
   .impact-brief-list {
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
   }
 
   .impact-brief-row {
     display: flex;
-    gap: 1.25rem;
-    align-items: flex-start;
+    gap: 2.5rem;
+    align-items: baseline;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  .impact-brief-row:first-child {
+    padding-top: 0;
+  }
+
+  .impact-brief-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .brief-heading {
+    flex: 0 0 280px;
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
   }
 
   .brief-index {
     flex-shrink: 0;
-    width: 2.6rem;
     font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: hsl(var(--primary));
+  }
+
+  .brief-heading h4 {
     font-size: 1.15rem;
     font-weight: 700;
-    color: hsl(var(--primary) / 0.5);
-  }
-
-  .brief-content h4 {
-    font-size: 1.05rem;
-    margin: 0 0 0.4rem;
-    line-height: 1.35;
-  }
-
-  .brief-content p {
     margin: 0;
-    font-size: 0.95rem;
-    color: hsl(var(--muted-foreground));
-    line-height: 1.65;
-    max-width: 65ch;
+    line-height: 1.4;
   }
 
-  @media (max-width: 600px) {
+  .brief-description {
+    flex: 1;
+    margin: 0;
+    font-size: 1.05rem;
+    color: hsl(var(--foreground) / 0.8);
+    line-height: 1.75;
+    max-width: 62ch;
+  }
+
+  @media (max-width: 760px) {
     .impact-brief-row {
+      flex-direction: column;
       gap: 0.75rem;
+    }
+
+    .brief-heading {
+      flex: 1 1 auto;
     }
   }
 

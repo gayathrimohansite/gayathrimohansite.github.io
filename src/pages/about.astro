@@ -285,12 +285,15 @@ const capabilityRows = [
 
   /* Impact cards */
   .impact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.5rem;
   }
 
   .impact-card {
+    flex: 1 1 280px;
+    max-width: 330px;
     padding: 1.75rem 1.5rem;
     border-radius: 20px;
     border: 1px solid hsl(var(--border));

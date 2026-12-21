@@ -5,7 +5,7 @@ import { withBase } from "../lib/base";
 const impactCards = [
   {
     stat: "50%",
-    label: "faster time-to-market",
+    label: "faster time‑to‑market",
     title: "Mainframe Modernisation, Asian Bank",
     description:
       "Led a multi-country mainframe modernisation programme with a 100+ member global delivery team, embedding a shift-left Quality Engineering model across the SDLC to accelerate business responsiveness."
@@ -305,7 +305,8 @@ const capabilityRows = [
   }
 
   .stat-item {
-    flex: 1 1 150px;
+    flex: 1 1 200px;
+    max-width: 230px;
   }
 
   .stat-number {
@@ -320,13 +321,15 @@ const capabilityRows = [
   }
 
   .stat-label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: hsl(var(--muted-foreground));
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: hsl(var(--foreground));
     text-transform: uppercase;
-    letter-spacing: 0.03em;
-    margin-top: 0.4rem;
-    max-width: 18ch;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 2px solid hsl(var(--primary) / 0.35);
   }
 
   /* Brief list — the narrative behind each number */

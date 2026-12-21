@@ -8,7 +8,7 @@ const books = {
     title: "Full Stack Testing",
     subtitle: "A Practical Guide for Delivering High Quality Software in the Age of AI",
     edition: "2nd Edition",
-    status: "Early Access",
+    status: "Now Available",
     publisher: "O'Reilly Media",
     year: "2026",
     description: "Fully updated with comprehensive AI coverage, 40+ testing tools, and practical hands-on examples for modern software teams.",
@@ -87,27 +87,32 @@ const secondEditionTestimonials = [
   {
     quote: "It's surprisingly difficult to find truly comprehensive material on some pretty common software development concerns, including full stack testing. This book fills that gap with a comprehensive, thorough treatment of all aspects of this nuanced set of practices. An indispensable guide for teams wrestling with how best to handle testing.",
     name: "Neal Ford",
-    title: "Author of Fundamentals of Software Architecture and Software Architecture: The Hard Parts"
+    title: "Author of Fundamentals of Software Architecture and Software Architecture: The Hard Parts",
+    photo: "/images/headshot-placeholder.svg"
   },
   {
     quote: "A comprehensive look at modern testing practices in the AI age, grounded in engineering discipline, continuous delivery, and product complexity, this book brings shift-left thinking and AI-enabled testing together into a coherent, practical playbook for building quality into modern software delivery from day one.",
     name: "Steve Smith",
-    title: "Technology leader and author of Measuring Continuous Delivery and Build Quality In"
+    title: "Technology leader and author of Measuring Continuous Delivery and Build Quality In",
+    photo: "/images/headshot-placeholder.svg"
   },
   {
     quote: "If you've ever been told to 'just add AI to your testing' with zero guidance on how, this book is your lifeline. Gayathri Mohan cuts through the hype with hard-won, practical wisdom that actually translates to better software quality. This second edition earns its place on every engineer's shelf by treating AI as what it actually is: a powerful collaborator that still needs adult supervision.",
     name: "Kshira Saagar",
-    title: "Chief Data and AI Officer, AVIV Group"
+    title: "Chief Data and AI Officer, AVIV Group",
+    photo: "/images/headshot-placeholder.svg"
   },
   {
     quote: "It's rare to find a book that evolves as fast as the field it covers. Gayathri Mohan delivers something the AI hype machine rarely does: honest, structured, practical guidance on where AI genuinely helps in testing and, critically, where it doesn't.",
     name: "Kamal Kishore",
-    title: "Chief AI and Technology Officer, Centricity"
+    title: "Chief AI and Technology Officer, Centricity",
+    photo: "/images/headshot-placeholder.svg"
   },
   {
     quote: "In an age of AI-generated code, Mohan makes the case that quality is a systems discipline, not a tools problem. The ten-skill framework here, grounded in shift-left principles and refreshingly honest about AI's limits, is the most complete, practical guide to full-stack testing I've encountered. This is the guide I wish every team had.",
     name: "Ashok Subramanian",
-    title: "Chief Technology Officer, Taylor and Francis"
+    title: "Chief Technology Officer, Taylor and Francis",
+    photo: "/images/headshot-placeholder.svg"
   }
 ];
 
@@ -156,7 +161,7 @@ const secondEditionTestimonials = [
             target="_blank"
             rel="noreferrer"
           >
-            Get Early Access
+            Now Available
           </a>
         </div>
       </div>
@@ -176,11 +181,16 @@ const secondEditionTestimonials = [
       <div class="testimonials-grid">
         {secondEditionTestimonials.map((testimonial) => (
           <blockquote class="testimonial-card">
-            <p class="testimonial-quote">"{testimonial.quote}"</p>
-            <footer class="testimonial-footer">
-              <cite class="testimonial-name">{testimonial.name}</cite>
-              <span class="testimonial-title">{testimonial.title}</span>
-            </footer>
+            <div class="testimonial-avatar">
+              <img src={withBase(testimonial.photo)} alt={testimonial.name} loading="lazy" />
+            </div>
+            <div class="testimonial-body">
+              <p class="testimonial-quote">"{testimonial.quote}"</p>
+              <footer class="testimonial-footer">
+                <cite class="testimonial-name">{testimonial.name}</cite>
+                <span class="testimonial-title">{testimonial.title}</span>
+              </footer>
+            </div>
           </blockquote>
         ))}
       </div>
@@ -524,35 +534,55 @@ const secondEditionTestimonials = [
   }
 
   .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
   }
 
   .testimonial-card {
     margin: 0;
-    padding: 1.5rem;
+    padding: 1.5rem 1.75rem;
     border-radius: 16px;
     border: 1px solid hsl(var(--border));
     background: hsl(var(--card));
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .testimonial-avatar {
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: hsl(var(--secondary));
+  }
+
+  .testimonial-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .testimonial-body {
+    flex: 1;
+    min-width: 0;
   }
 
   .testimonial-quote {
-    flex: 1;
     font-size: 0.95rem;
     line-height: 1.7;
     color: hsl(var(--foreground));
-    margin: 0 0 1rem;
+    margin: 0 0 0.75rem;
   }
 
   .testimonial-footer {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding-top: 1rem;
-    border-top: 1px solid hsl(var(--border));
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
   }
 
   .testimonial-name {
@@ -561,9 +591,34 @@ const secondEditionTestimonials = [
     color: hsl(var(--foreground));
   }
 
+  .testimonial-name::after {
+    content: "·";
+    margin-left: 0.5rem;
+    color: hsl(var(--muted-foreground));
+  }
+
   .testimonial-title {
     font-size: 0.85rem;
     color: hsl(var(--muted-foreground));
+  }
+
+  @media (max-width: 600px) {
+    .testimonial-card {
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+    }
+
+    .testimonial-footer {
+      flex-direction: column;
+      gap: 0.1rem;
+      align-items: center;
+    }
+
+    .testimonial-name::after {
+      content: "";
+      margin: 0;
+    }
   }
 
   /* Featured Article & Articles — banner-row layout, matching the Speaking page talks */

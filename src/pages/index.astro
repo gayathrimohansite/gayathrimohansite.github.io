@@ -233,7 +233,7 @@ import { withBase } from "../lib/base";
 
   /* Build Your Test Agents / Consulting */
   .build-agents-section {
-    background: linear-gradient(135deg, hsl(var(--primary) / 0.08) 0%, hsl(var(--primary) / 0.14) 100%);
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.08) 0%, hsl(var(--accent) / 0.14) 100%);
     border-top: 1px solid hsl(var(--border));
     border-bottom: 1px solid hsl(var(--border));
   }
@@ -337,6 +337,12 @@ import { withBase } from "../lib/base";
     background: hsl(var(--secondary));
     color: hsl(var(--primary));
     border-radius: 12px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .agent-row:hover .agent-icon {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
   }
 
   .agent-text h4 {

@@ -223,10 +223,39 @@ import { withBase } from "../lib/base";
 
   /* Featured Section */
   .featured-section {
-    background: hsl(var(--primary) / 0.05);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.14) 0%, hsl(var(--primary) / 0.04) 55%, hsl(var(--secondary) / 0.35) 100%);
+    border-top: 1px solid hsl(var(--primary) / 0.15);
+    border-bottom: 1px solid hsl(var(--primary) / 0.15);
+  }
+
+  .featured-section::before,
+  .featured-section::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .featured-section::before {
+    top: -140px;
+    right: -100px;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.22) 0%, transparent 70%);
+  }
+
+  .featured-section::after {
+    bottom: -160px;
+    left: -120px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.14) 0%, transparent 70%);
   }
 
   .featured-training {
+    position: relative;
     display: grid;
     grid-template-columns: 1.5fr 1fr;
     gap: 3rem;

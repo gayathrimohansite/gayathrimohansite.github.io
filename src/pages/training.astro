@@ -6,112 +6,9 @@ import { withBase } from "../lib/base";
 <BaseLayout title="Training" description="Live training courses and workshops by Gayathri Mohan on AI-driven quality engineering, testing strategy, and software quality.">
 
   <!-- Hero Section -->
-  <section class="container hero">
+  <section class="container hero hero-compact">
     <p class="eyebrow">Trainings & Workshops</p>
     <h1>Hands on trainings and workshops</h1>
-    <div class="hero-inline">
-      <p class="hero-description">
-        For online courses and in-person corporate workshops
-      </p>
-      <a class="button primary small" href={withBase("/contact")}>Contact Me</a>
-    </div>
-  </section>
-
-  <!-- Featured O'Reilly Training -->
-  <section class="section featured-section">
-    <div class="container">
-      <div class="featured-training">
-        <div class="featured-content">
-          <div class="platform-badge">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-            O'Reilly Live Training
-          </div>
-          <h2>Generative AI for Software Testing</h2>
-          <p class="training-subtitle">Master practical AI workflows for modern testing</p>
-          <p class="muted">
-            The software industry is starting to untangle the benefits and pitfalls of using current AI tools in software development. Now that the hype is nearing a trough, the time is right for software testing practitioners to get on board.
-          </p>
-          <p class="muted">
-            Join expert Gayathri Mohan to get a well-rounded understanding of the real benefits and gotchas of using AI tools for software testing and automation. You'll learn how to use AI tools for functional test automation and tests reporting, AI-assisted and AI-driven security, visual and accessibility test automation, AI-assisted manual exploratory testing, and AI-powered synthetic test data generation.
-          </p>
-          <div class="training-meta">
-            <div class="meta-item">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span>4 hours live instruction</span>
-            </div>
-            <div class="meta-item">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span>Interactive Q&A</span>
-            </div>
-            <div class="meta-item">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              <span>Hands-on exercises</span>
-            </div>
-          </div>
-          <a
-            class="button primary"
-            href="https://www.oreilly.com/live-events/generative-ai-for-software-testing/0642572016283/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Register on O'Reilly
-          </a>
-        </div>
-        <div class="featured-visual">
-          <img
-            src={withBase("/images/oreilly-genai-testing.png")}
-            alt="Generative AI for Software Testing - O'Reilly Live Training with Gayathri Mohan"
-            class="course-image"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- What You'll Learn -->
-  <section class="section">
-    <div class="container">
-      <h2>What You'll Learn</h2>
-      <p class="muted section-subtitle">Key skills covered in the Generative AI training</p>
-      <div class="topics-grid">
-        <div class="topic-item">
-          <span class="topic-number">01</span>
-          <div>
-            <h4>AI-assisted test case generation</h4>
-          </div>
-        </div>
-        <div class="topic-item">
-          <span class="topic-number">02</span>
-          <div>
-            <h4>AI-driven Test Automation</h4>
-          </div>
-        </div>
-        <div class="topic-item">
-          <span class="topic-number">03</span>
-          <div>
-            <h4>AI-powered test data generation</h4>
-          </div>
-        </div>
-        <div class="topic-item">
-          <span class="topic-number">04</span>
-          <div>
-            <h4>AI-assisted test reporting</h4>
-          </div>
-        </div>
-        <div class="topic-item">
-          <span class="topic-number">05</span>
-          <div>
-            <h4>AI powered accessibility, visual and security testing</h4>
-          </div>
-        </div>
-        <div class="topic-item">
-          <span class="topic-number">06</span>
-          <div>
-            <h4>AI in testing trends & cautions</h4>
-          </div>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- Bootcamps & Workshops for Corporate Teams -->
@@ -213,6 +110,100 @@ import { withBase } from "../lib/base";
     </div>
   </section>
 
+  <!-- Featured O'Reilly Training + What You'll Learn -->
+  <section class="section featured-section">
+    <div class="container">
+      <div class="featured-training">
+        <div class="featured-content">
+          <div class="platform-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            O'Reilly Live Training
+          </div>
+          <h2>Generative AI for Software Testing</h2>
+          <p class="training-subtitle">Master practical AI workflows for modern testing</p>
+          <p class="muted">
+            The software industry is starting to untangle the benefits and pitfalls of using current AI tools in software development. Now that the hype is nearing a trough, the time is right for software testing practitioners to get on board.
+          </p>
+          <p class="muted">
+            Join expert Gayathri Mohan to get a well-rounded understanding of the real benefits and gotchas of using AI tools for software testing and automation. You'll learn how to use AI tools for functional test automation and tests reporting, AI-assisted and AI-driven security, visual and accessibility test automation, AI-assisted manual exploratory testing, and AI-powered synthetic test data generation.
+          </p>
+          <div class="training-meta">
+            <div class="meta-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>4 hours live instruction</span>
+            </div>
+            <div class="meta-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Interactive Q&A</span>
+            </div>
+            <div class="meta-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Hands-on exercises</span>
+            </div>
+          </div>
+          <a
+            class="button primary"
+            href="https://www.oreilly.com/live-events/generative-ai-for-software-testing/0642572016283/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Register on O'Reilly
+          </a>
+        </div>
+        <div class="featured-visual">
+          <img
+            src={withBase("/images/oreilly-genai-testing.png")}
+            alt="Generative AI for Software Testing - O'Reilly Live Training with Gayathri Mohan"
+            class="course-image"
+          />
+        </div>
+      </div>
+
+      <div class="featured-learn">
+        <h3>What You'll Learn</h3>
+        <p class="muted section-subtitle">Key skills covered in the Generative AI training</p>
+        <div class="topics-grid">
+          <div class="topic-item">
+            <span class="topic-number">01</span>
+            <div>
+              <h4>AI-assisted test case generation</h4>
+            </div>
+          </div>
+          <div class="topic-item">
+            <span class="topic-number">02</span>
+            <div>
+              <h4>AI-driven Test Automation</h4>
+            </div>
+          </div>
+          <div class="topic-item">
+            <span class="topic-number">03</span>
+            <div>
+              <h4>AI-powered test data generation</h4>
+            </div>
+          </div>
+          <div class="topic-item">
+            <span class="topic-number">04</span>
+            <div>
+              <h4>AI-assisted test reporting</h4>
+            </div>
+          </div>
+          <div class="topic-item">
+            <span class="topic-number">05</span>
+            <div>
+              <h4>AI powered accessibility, visual and security testing</h4>
+            </div>
+          </div>
+          <div class="topic-item">
+            <span class="topic-number">06</span>
+            <div>
+              <h4>AI in testing trends & cautions</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA Section -->
   <section class="section cta-section">
     <div class="container cta-content">
@@ -233,22 +224,13 @@ import { withBase } from "../lib/base";
 
 <style>
   /* Hero */
-  .hero-inline {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
+  .hero-compact {
+    padding: 1.5rem 0 1rem;
+    gap: 0.35rem;
   }
 
-  .hero-description {
-    color: hsl(var(--muted-foreground));
-    font-size: 1.1rem;
-    margin: 0;
-  }
-
-  .button.small {
-    padding: 0.4rem 0.9rem;
-    font-size: 0.85rem;
+  .hero-compact h1 {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
   }
 
   /* Featured Section */
@@ -356,6 +338,20 @@ import { withBase } from "../lib/base";
   .section-subtitle {
     margin-top: -0.5rem;
     margin-bottom: 2rem;
+  }
+
+  /* Featured + What You'll Learn combined unit */
+  .featured-learn {
+    position: relative;
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid hsl(var(--primary) / 0.15);
+  }
+
+  .featured-learn h3 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    margin: 0 0 0.35rem;
   }
 
   /* Topics Grid */

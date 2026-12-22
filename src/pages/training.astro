@@ -5,19 +5,106 @@ import { withBase } from "../lib/base";
 
 <BaseLayout title="Training" description="Live training courses and workshops by Gayathri Mohan on AI-driven quality engineering, testing strategy, and software quality.">
 
-  <!-- Hero Section -->
-  <section class="container hero">
-    <p class="eyebrow">Trainings & Workshops</p>
-    <h1>Hands on trainings and workshops</h1>
-    <div class="hero-inline">
-      <p class="hero-description">
-        For online courses and in-person corporate workshops
-      </p>
-      <a class="button primary small" href={withBase("/contact")}>Contact Me</a>
+  <!-- Bootcamps & Workshops for Corporate Teams -->
+  <section class="section corporate-section">
+    <div class="corporate-glow corporate-glow-1"></div>
+    <div class="corporate-glow corporate-glow-2"></div>
+    <div class="container">
+      <div class="corporate-header">
+        <p class="eyebrow eyebrow-corporate">For Corporate Teams</p>
+        <h2 class="corporate-title">Bootcamps &amp; Workshops<br />for Corporate Teams</h2>
+        <p class="muted corporate-subtitle">
+          Beyond public courses, I design tailored training programs for your organization's specific
+          needs and technology stack — delivered as focused workshops, multi-day bootcamps, or
+          executive briefings, on-site or virtually.
+        </p>
+        <div class="corporate-pills">
+          <span class="pill">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            On-site or Virtual
+          </span>
+          <span class="pill">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Multi-day Bootcamps
+          </span>
+          <span class="pill">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Executive Briefings
+          </span>
+        </div>
+      </div>
+
+      <div class="topics-showcase">
+        <a href={withBase("/contact")} class="topic-showcase-card">
+          <div class="topic-showcase-image">
+            <img src={withBase("/images/training/full-stack-testing-fundamentals.png")} alt="Full Stack Testing Fundamentals" loading="lazy" />
+          </div>
+          <div class="topic-showcase-body">
+            <span class="topic-showcase-tag">01</span>
+            <h4>Full Stack Testing Fundamentals</h4>
+            <p>Comprehensive testing strategies for functional and non-functional testing based on the book.</p>
+          </div>
+        </a>
+        <a href={withBase("/contact")} class="topic-showcase-card">
+          <div class="topic-showcase-image">
+            <img src={withBase("/images/oreilly-genai-testing-banner.webp")} alt="Generative AI for Testing" loading="lazy" />
+          </div>
+          <div class="topic-showcase-body">
+            <span class="topic-showcase-tag">02</span>
+            <h4>Generative AI for Testing</h4>
+            <p>Practical AI workflows, prompt engineering, and tool integration for testers.</p>
+          </div>
+        </a>
+        <a href={withBase("/contact")} class="topic-showcase-card">
+          <div class="topic-showcase-image">
+            <img src={withBase("/images/training/enterprise-testing-architecture.png")} alt="Enterprise Testing Architecture" loading="lazy" />
+          </div>
+          <div class="topic-showcase-body">
+            <span class="topic-showcase-tag">03</span>
+            <h4>Enterprise Testing Architecture</h4>
+            <p>Building blocks for enterprise testing strategy covering beyond just manual and automated testing.</p>
+          </div>
+        </a>
+        <a href={withBase("/contact")} class="topic-showcase-card">
+          <div class="topic-showcase-image">
+            <img src={withBase("/images/training/continuous-testing-nfr.png")} alt="Continuous Testing of Non-functional Requirements" loading="lazy" />
+          </div>
+          <div class="topic-showcase-body">
+            <span class="topic-showcase-tag">04</span>
+            <h4>Continuous Testing of Non-functional Requirements</h4>
+            <p>Learn to conduct performance, accessibility, visual, data and other NFR testing.</p>
+          </div>
+        </a>
+        <a href={withBase("/contact")} class="topic-showcase-card">
+          <div class="topic-showcase-image">
+            <img src={withBase("/images/training/security-testing-essentials.png")} alt="Security Testing Essentials" loading="lazy" />
+          </div>
+          <div class="topic-showcase-body">
+            <span class="topic-showcase-tag">05</span>
+            <h4>Security Testing Essentials</h4>
+            <p>Threat modeling, security testing techniques, and integrating security into CI/CD.</p>
+          </div>
+        </a>
+        <a href={withBase("/contact")} class="topic-showcase-card">
+          <div class="topic-showcase-image">
+            <img src={withBase("/images/training/testing-strategy-leadership.png")} alt="Testing Strategy & Leadership" loading="lazy" />
+          </div>
+          <div class="topic-showcase-body">
+            <span class="topic-showcase-tag">06</span>
+            <h4>Testing Strategy &amp; Leadership</h4>
+            <p>Building quality culture, metrics that matter, and leading testing transformation.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="corporate-footer">
+        <p class="muted">Sessions can be delivered as single workshops, multi-day boot camps, or extended programs.</p>
+        <a class="button primary" href={withBase("/contact")}>Discuss Your Team's Program</a>
+      </div>
     </div>
   </section>
 
-  <!-- Featured O'Reilly Training -->
+  <!-- Featured O'Reilly Training + What You'll Learn -->
   <section class="section featured-section">
     <div class="container">
       <div class="featured-training">
@@ -65,119 +152,47 @@ import { withBase } from "../lib/base";
           />
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- What You'll Learn -->
-  <section class="section">
-    <div class="container">
-      <h2>What You'll Learn</h2>
-      <p class="muted section-subtitle">Key skills covered in the Generative AI training</p>
-      <div class="topics-grid">
-        <div class="topic-item">
-          <span class="topic-number">01</span>
-          <div>
-            <h4>AI-assisted test case generation</h4>
-          </div>
-        </div>
-        <div class="topic-item">
-          <span class="topic-number">02</span>
-          <div>
-            <h4>AI-driven Test Automation</h4>
-          </div>
-        </div>
-        <div class="topic-item">
-          <span class="topic-number">03</span>
-          <div>
-            <h4>AI-powered test data generation</h4>
-          </div>
-        </div>
-        <div class="topic-item">
-          <span class="topic-number">04</span>
-          <div>
-            <h4>AI-assisted test reporting</h4>
-          </div>
-        </div>
-        <div class="topic-item">
-          <span class="topic-number">05</span>
-          <div>
-            <h4>AI powered accessibility, visual and security testing</h4>
-          </div>
-        </div>
-        <div class="topic-item">
-          <span class="topic-number">06</span>
-          <div>
-            <h4>AI in testing trends & cautions</h4>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Custom Training Options -->
-  <section class="section custom-section">
-    <div class="container">
-      <div class="custom-grid">
-        <div>
-          <h2>Custom Training Options</h2>
-          <p class="muted">
-            Beyond public courses, I offer tailored training programs designed for your organization's
-            specific needs and technology stack.
-          </p>
-        </div>
-        <div class="options-list">
-          <div class="option-card">
-            <div class="option-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
+      <div class="featured-learn">
+        <h3>What You'll Learn</h3>
+        <p class="muted section-subtitle">Key skills covered in the Generative AI training</p>
+        <div class="topics-grid">
+          <div class="topic-item">
+            <span class="topic-number">01</span>
             <div>
-              <h4>Corporate Workshops</h4>
-              <p>On-site or virtual workshops for your team, customized to your tech stack and challenges.</p>
+              <h4>AI-assisted test case generation</h4>
             </div>
           </div>
-          <div class="option-card">
-            <div class="option-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            </div>
+          <div class="topic-item">
+            <span class="topic-number">02</span>
             <div>
-              <h4>Executive Briefings</h4>
-              <p>Strategic sessions for leadership on AI adoption, quality transformation, and ROI.</p>
+              <h4>AI-driven Test Automation</h4>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Training Topics -->
-  <section class="section">
-    <div class="container">
-      <h2>Training Topics</h2>
-      <p class="muted section-subtitle">Sessions can be delivered as workshops, boot camps, or extended programs</p>
-      <div class="training-topics-grid">
-        <div class="training-topic-card">
-          <h4>Generative AI for Testing</h4>
-          <p>Practical AI workflows, prompt engineering, and tool integration for testers.</p>
-        </div>
-        <div class="training-topic-card">
-          <h4>Full Stack Testing Fundamentals</h4>
-          <p>Comprehensive testing strategies for functional and non-functional testing based on the book.</p>
-        </div>
-        <div class="training-topic-card">
-          <h4>Enterprise Testing Architecture</h4>
-          <p>Building blocks for enterprise testing strategy covering beyond just manual and automated testing.</p>
-        </div>
-        <div class="training-topic-card">
-          <h4>Continuous Testing of Non-functional Requirements</h4>
-          <p>Learn to conduct performance, accessibility, visual, data and other NFR testing.</p>
-        </div>
-        <div class="training-topic-card">
-          <h4>Security Testing Essentials</h4>
-          <p>Threat modeling, security testing techniques, and integrating security into CI/CD.</p>
-        </div>
-        <div class="training-topic-card">
-          <h4>Testing Strategy & Leadership</h4>
-          <p>Building quality culture, metrics that matter, and leading testing transformation.</p>
+          <div class="topic-item">
+            <span class="topic-number">03</span>
+            <div>
+              <h4>AI-powered test data generation</h4>
+            </div>
+          </div>
+          <div class="topic-item">
+            <span class="topic-number">04</span>
+            <div>
+              <h4>AI-assisted test reporting</h4>
+            </div>
+          </div>
+          <div class="topic-item">
+            <span class="topic-number">05</span>
+            <div>
+              <h4>AI powered accessibility, visual and security testing</h4>
+            </div>
+          </div>
+          <div class="topic-item">
+            <span class="topic-number">06</span>
+            <div>
+              <h4>AI in testing trends & cautions</h4>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -202,25 +217,6 @@ import { withBase } from "../lib/base";
 </BaseLayout>
 
 <style>
-  /* Hero */
-  .hero-inline {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .hero-description {
-    color: hsl(var(--muted-foreground));
-    font-size: 1.1rem;
-    margin: 0;
-  }
-
-  .button.small {
-    padding: 0.4rem 0.9rem;
-    font-size: 0.85rem;
-  }
-
   /* Featured Section */
   .featured-section {
     position: relative;
@@ -328,6 +324,20 @@ import { withBase } from "../lib/base";
     margin-bottom: 2rem;
   }
 
+  /* Featured + What You'll Learn combined unit */
+  .featured-learn {
+    position: relative;
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid hsl(var(--primary) / 0.15);
+  }
+
+  .featured-learn h3 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    margin: 0 0 0.35rem;
+  }
+
   /* Topics Grid */
   .topics-grid {
     display: grid;
@@ -367,94 +377,202 @@ import { withBase } from "../lib/base";
     color: hsl(var(--muted-foreground));
   }
 
-  /* Custom Section */
-  .custom-section {
-    background: hsl(var(--secondary) / 0.5);
+  /* Corporate Training Section */
+  .corporate-section {
+    --corp-gold: hsl(42 96% 68%);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, hsl(350 70% 15%) 0%, hsl(350 72% 24%) 38%, hsl(14 60% 20%) 68%, hsl(var(--accent) / 1) 100%);
+    color: hsl(0 0% 98%);
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
   }
 
-  .custom-grid {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 3rem;
-    align-items: start;
+  .corporate-section::before {
+    content: "";
+    position: absolute;
+    inset: -20% -10%;
+    background: linear-gradient(115deg, transparent 38%, hsl(0 0% 100% / 0.14) 48%, hsl(0 0% 100% / 0.05) 54%, transparent 64%);
+    pointer-events: none;
   }
 
-  @media (max-width: 800px) {
-    .custom-grid {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
+  .corporate-glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
   }
 
-  .options-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.25rem;
+  .corporate-glow-1 {
+    top: -180px;
+    left: -140px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.5) 0%, transparent 70%);
   }
 
-  .option-card {
+  .corporate-glow-2 {
+    bottom: -220px;
+    right: -160px;
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, hsl(var(--accent) / 0.4) 0%, transparent 70%);
+  }
+
+  .corporate-header {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto 3rem;
+    text-align: center;
+  }
+
+  .eyebrow-corporate {
+    color: var(--corp-gold);
+  }
+
+  .corporate-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    line-height: 1.15;
+    margin: 0.5rem 0 1rem;
+    background: linear-gradient(135deg, hsl(0 0% 100%) 20%, var(--corp-gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .corporate-subtitle {
+    color: hsl(0 0% 85%);
+    font-size: 1.05rem;
+    max-width: 60ch;
+    margin: 0 auto;
+  }
+
+  .corporate-pills {
+    position: relative;
     display: flex;
-    gap: 1rem;
-    padding: 1.25rem;
-    background: hsl(var(--background));
-    border-radius: 16px;
-    border: 1px solid hsl(var(--border));
-  }
-
-  .option-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
+    flex-wrap: wrap;
     justify-content: center;
-    background: hsl(var(--secondary));
-    color: hsl(var(--primary));
-    border-radius: 12px;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: hsl(0 0% 98%);
+    background: hsl(0 0% 100% / 0.08);
+    border: 1px solid hsl(0 0% 100% / 0.18);
+    backdrop-filter: blur(4px);
+  }
+
+  .pill svg {
+    color: var(--corp-gold);
     flex-shrink: 0;
   }
 
-  .option-card h4 {
-    font-size: 1rem;
-    margin: 0 0 0.35rem;
-  }
-
-  .option-card p {
-    font-size: 0.9rem;
-    color: hsl(var(--muted-foreground));
-    margin: 0;
-    line-height: 1.5;
-  }
-
-  /* Training Topics Grid */
-  .training-topics-grid {
+  /* Topics Showcase Grid */
+  .topics-showcase {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem;
   }
 
-  .training-topic-card {
+  .topic-showcase-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    overflow: hidden;
+    background: hsl(0 0% 100% / 0.06);
+    border: 1px solid hsl(0 0% 100% / 0.12);
+    box-shadow: 0 20px 40px -24px hsl(0 0% 0% / 0.6);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .topic-showcase-card:hover {
+    transform: translateY(-6px);
+    border-color: hsl(42 96% 68% / 0.6);
+    box-shadow: 0 28px 48px -20px hsl(var(--primary) / 0.45);
+  }
+
+  .topic-showcase-image {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: hsl(28 45% 93%);
+  }
+
+  .topic-showcase-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, hsl(350 55% 14% / 0.9) 100%);
+  }
+
+  .topic-showcase-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.75rem;
+    transition: transform 0.4s ease;
+    filter: grayscale(0.55) sepia(0.5) saturate(1.8) hue-rotate(322deg) brightness(1.03) contrast(1.08);
+  }
+
+  .topic-showcase-card:hover .topic-showcase-image img {
+    transform: scale(1.05);
+  }
+
+  .topic-showcase-body {
+    position: relative;
     padding: 1.5rem;
-    border-radius: 16px;
-    border: 1px solid hsl(var(--border));
-    background: hsl(var(--card));
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .training-topic-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px -8px hsl(var(--foreground) / 0.1);
+  .topic-showcase-tag {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--corp-gold);
+    line-height: 1;
   }
 
-  .training-topic-card h4 {
-    font-size: 1.05rem;
-    margin: 0 0 0.5rem;
+  .topic-showcase-body h4 {
+    font-size: 1.1rem;
+    margin: 0.5rem 0 0.5rem;
+    color: hsl(0 0% 98%);
   }
 
-  .training-topic-card p {
+  .topic-showcase-body p {
     margin: 0;
     font-size: 0.9rem;
-    color: hsl(var(--muted-foreground));
+    color: hsl(0 0% 80%);
     line-height: 1.6;
+  }
+
+  .corporate-footer {
+    position: relative;
+    text-align: center;
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .corporate-footer .muted {
+    color: hsl(0 0% 80%);
+    margin: 0;
+  }
+
+  .corporate-footer .button.primary {
+    background: var(--corp-gold);
+    border-color: var(--corp-gold);
+    color: hsl(0 0% 9%);
+    box-shadow: 0 16px 32px -12px hsl(42 96% 50% / 0.6);
   }
 
   /* CTA Section */

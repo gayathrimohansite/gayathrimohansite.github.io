@@ -6,6 +6,20 @@ import { withBase } from "../lib/base";
 // date is the display string, which can be less precise, e.g. "October 2022")
 const talks = [
   {
+    title: "AI Testing Maturity Trap",
+    event: "QonfX'26 London",
+    date: "2026",
+    sortDate: "2026-06-01",
+    detailsUrl: "https://www.thetesttribe.com/qonfx/london/gayathri-mohan/"
+  },
+  {
+    title: "Introduction to Threat Modeling",
+    event: "Test Tribe London Meetup'25",
+    date: "2025",
+    sortDate: "2025-06-01",
+    detailsUrl: "https://www.thetesttribe.com/meetups/london/"
+  },
+  {
     title: "When AI Joins the Test Team: Promise, Pitfalls, and the Future of Software Quality",
     event: "JaSST'26 Tokyo",
     date: "March 19, 2026",
@@ -119,25 +133,28 @@ const podcasts = [
       <div class="talks-stack">
         {talks.map((talk) => {
           const hasVideo = Boolean(talk.videoId);
+          const hasImage = Boolean(talk.image);
           const isLinkable = !hasVideo && Boolean(talk.detailsUrl);
           const Tag = isLinkable ? "a" : "div";
           const linkProps = isLinkable ? { href: talk.detailsUrl, target: "_blank", rel: "noreferrer" } : {};
           return (
             <Tag {...linkProps} class={isLinkable ? "banner-link" : "talk-row"}>
               <div class="banner-content">
-                <div class="banner-image">
-                  {hasVideo ? (
-                    <iframe
-                      src={`https://www.youtube.com/embed/${talk.videoId}`}
-                      title={talk.title}
-                      frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowfullscreen
-                    ></iframe>
-                  ) : (
-                    <img src={withBase(talk.image)} alt={talk.event} loading="lazy" />
-                  )}
-                </div>
+                {(hasVideo || hasImage) && (
+                  <div class="banner-image">
+                    {hasVideo ? (
+                      <iframe
+                        src={`https://www.youtube.com/embed/${talk.videoId}`}
+                        title={talk.title}
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                      ></iframe>
+                    ) : (
+                      <img src={withBase(talk.image)} alt={talk.event} loading="lazy" />
+                    )}
+                  </div>
+                )}
                 <div class="banner-details">
                   {talk.type && <span class="banner-badge">{talk.type}</span>}
                   <span class="talk-kicker">{talk.event}</span>

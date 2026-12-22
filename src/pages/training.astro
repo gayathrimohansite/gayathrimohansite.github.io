@@ -379,12 +379,21 @@ import { withBase } from "../lib/base";
 
   /* Corporate Training Section */
   .corporate-section {
+    --corp-gold: hsl(42 96% 68%);
     position: relative;
     overflow: hidden;
-    background: linear-gradient(160deg, hsl(0 0% 7%) 0%, hsl(350 55% 16%) 48%, hsl(0 0% 9%) 100%);
+    background: linear-gradient(145deg, hsl(350 70% 15%) 0%, hsl(350 72% 24%) 38%, hsl(14 60% 20%) 68%, hsl(var(--accent) / 1) 100%);
     color: hsl(0 0% 98%);
     padding-top: 4.5rem;
     padding-bottom: 4.5rem;
+  }
+
+  .corporate-section::before {
+    content: "";
+    position: absolute;
+    inset: -20% -10%;
+    background: linear-gradient(115deg, transparent 38%, hsl(0 0% 100% / 0.14) 48%, hsl(0 0% 100% / 0.05) 54%, transparent 64%);
+    pointer-events: none;
   }
 
   .corporate-glow {
@@ -398,7 +407,7 @@ import { withBase } from "../lib/base";
     left: -140px;
     width: 420px;
     height: 420px;
-    background: radial-gradient(circle, hsl(var(--primary) / 0.45) 0%, transparent 70%);
+    background: radial-gradient(circle, hsl(var(--primary) / 0.5) 0%, transparent 70%);
   }
 
   .corporate-glow-2 {
@@ -406,7 +415,7 @@ import { withBase } from "../lib/base";
     right: -160px;
     width: 460px;
     height: 460px;
-    background: radial-gradient(circle, hsl(42 96% 50% / 0.25) 0%, transparent 70%);
+    background: radial-gradient(circle, hsl(var(--accent) / 0.4) 0%, transparent 70%);
   }
 
   .corporate-header {
@@ -417,7 +426,7 @@ import { withBase } from "../lib/base";
   }
 
   .eyebrow-corporate {
-    color: hsl(42 96% 60%);
+    color: var(--corp-gold);
   }
 
   .corporate-title {
@@ -425,7 +434,7 @@ import { withBase } from "../lib/base";
     font-size: clamp(2rem, 4.2vw, 3rem);
     line-height: 1.15;
     margin: 0.5rem 0 1rem;
-    background: linear-gradient(135deg, hsl(0 0% 100%) 20%, hsl(42 96% 70%) 100%);
+    background: linear-gradient(135deg, hsl(0 0% 100%) 20%, var(--corp-gold) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -462,7 +471,7 @@ import { withBase } from "../lib/base";
   }
 
   .pill svg {
-    color: hsl(42 96% 60%);
+    color: var(--corp-gold);
     flex-shrink: 0;
   }
 
@@ -487,7 +496,7 @@ import { withBase } from "../lib/base";
 
   .topic-showcase-card:hover {
     transform: translateY(-6px);
-    border-color: hsl(42 96% 60% / 0.6);
+    border-color: hsl(42 96% 68% / 0.6);
     box-shadow: 0 28px 48px -20px hsl(var(--primary) / 0.45);
   }
 
@@ -526,7 +535,7 @@ import { withBase } from "../lib/base";
     font-family: var(--font-serif);
     font-size: 1.25rem;
     font-weight: 600;
-    color: hsl(42 96% 60%);
+    color: var(--corp-gold);
     line-height: 1;
   }
 
@@ -559,8 +568,8 @@ import { withBase } from "../lib/base";
   }
 
   .corporate-footer .button.primary {
-    background: hsl(42 96% 55%);
-    border-color: hsl(42 96% 55%);
+    background: var(--corp-gold);
+    border-color: var(--corp-gold);
     color: hsl(0 0% 9%);
     box-shadow: 0 16px 32px -12px hsl(42 96% 50% / 0.6);
   }

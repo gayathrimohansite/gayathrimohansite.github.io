@@ -504,14 +504,14 @@ import { withBase } from "../lib/base";
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: hsl(0 0% 100%);
+    background: hsl(28 45% 93%);
   }
 
   .topic-showcase-image::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 55%, hsl(0 0% 7% / 0.85) 100%);
+    background: linear-gradient(180deg, transparent 50%, hsl(350 55% 14% / 0.9) 100%);
   }
 
   .topic-showcase-image img {
@@ -520,6 +520,7 @@ import { withBase } from "../lib/base";
     object-fit: contain;
     padding: 0.75rem;
     transition: transform 0.4s ease;
+    filter: grayscale(0.55) sepia(0.5) saturate(1.8) hue-rotate(322deg) brightness(1.03) contrast(1.08);
   }
 
   .topic-showcase-card:hover .topic-showcase-image img {
